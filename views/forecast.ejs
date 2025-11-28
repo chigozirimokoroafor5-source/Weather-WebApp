@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="/styles/forecast.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Weather Forecast for <%= weatherData.location %>
+        </h1>
+    
+        <div class="current-weather">
+            <div class="weather-animation <%= weatherClass %>">
+                <% if (weatherClass==='partly_cloudy' ) { %>
+                    <div class="partly_cloudy__sun"></div>
+                    <div class="partly_cloudy__cloud"></div>
+                    <% } else if (weatherClass==='rainy' || weatherClass==='thundery' ) { %>
+                        <div class="<%= weatherClass %>__cloud"></div>
+                        <div class="<%= weatherClass %>__rain"></div>
+                        <% } else if (weatherClass==='sunny' || weatherClass==='cloudy' ) { %>
+                            <% } %>
+            </div>
+    
+            <div class="current-temp">
+                <%= weatherData.current.temp %>
+            </div>
+            <div class="current-condition">
+                <%= weatherData.current.condition %>
+            </div>
+            <p>High: <%= weatherData.current.high %> | Low: <%= weatherData.current.low %>
+            </p>
+            <p>Humidity: <%= weatherData.current.humidity %> | Wind: <%= weatherData.current.wind %>
+            </p>
+        </div>
+    
+        <hr>
+    
+        <h2>7-Day Outlook</h2>
+        <div class="forecast-grid">
+    
+            <% weatherData.forecast.forEach(function(day) { %>
+                <div class="day-card">
+                    <h4>
+                        <%= day.day %>
+                    </h4>
+                    <p>
+                        <%= day.condition %>
+                    </p>
+                    <p class="temp-high">
+                        <%= day.high %>
+                    </p>
+                    <p class="temp-low">
+                        <%= day.low %>
+                    </p>
+                </div>
+                <% }); %>
+    
+        </div>
+    
+        <a href="/" style="
+                display: block; 
+                text-align: center; 
+                margin-top: 40px; 
+                text-decoration: none; /* Ensure no underline from the <a> tag */
+                ">
+            <button style="
+                    width: 250px; /* Custom width for emphasis */
+                    padding: 12px 25px; 
+                    background-color: #f39c12; /* Unique color (e.g., Orange/Yellow) */
+                    color: white; 
+                    border: none; 
+                    border-radius: 8px; /* Rounded edges */
+                    cursor: pointer; 
+                    font-size: 1.1em; /* Slightly larger text */
+                    font-weight: bold;
+                    transition: background-color 0.3s ease;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    ">
+                Check New Location 📍
+            </button>
+        </a>
+        </div>
+
+</body>
+
+</html>

@@ -1,0 +1,384 @@
+/* style.css (Complete File - Replace your current file with this) */
+
+/* =================================================================== */
+/* 1. BASE LAYOUT & TYPOGRAPHY (The Missing Parts!) */
+/* =================================================================== */
+:root {
+    --primary-color: #007bff;
+    /* Primary Blue */
+    --secondary-color: #28a745;
+    /* Green for key results */
+    --background-color: #f4f7f6;
+    --card-color: #ffffff;
+    --text-color: #333;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--card-color);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    /* Wider for the grid */
+    width: 100%;
+}
+
+h1 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- Current Day Display --- */
+.current-weather {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #ddd;
+}
+
+.current-temp {
+    font-size: 4em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 0;
+}
+
+.current-condition {
+    font-size: 1.5em;
+    color: #6c757d;
+}
+
+/* --- 7-Day Forecast Grid --- */
+h2 {
+    color: var(--text-color);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.forecast-grid {
+    display: grid;
+    /* This creates the 7-column layout on wide screens */
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.day-card {
+    background-color: #f9f9f9;
+    padding: 15px 10px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.day-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+
+.day-card .temp-high {
+    font-weight: bold;
+    color: #dc3545;
+}
+
+.day-card .temp-low {
+    color: #007bff;
+    font-size: 0.9em;
+}
+
+/* =================================================================== */
+/* 2. WEATHER ANIMATION STYLES (Your Provided Code Starts Here) */
+/* =================================================================== */
+
+.weather-animation {
+    /* Standard container to hold all animations */
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 2rem auto;
+}
+
+/* Base style for Sun/Partly Cloudy */
+.sunny,
+.partly_cloudy__sun {
+    position: relative;
+    width: 5rem;
+    height: 5rem;
+}
+
+.sunny::before,
+.partly_cloudy__sun::before {
+    content: "";
+    position: absolute;
+    height: 80%;
+    width: 80%;
+    top: 10%;
+    right: 10%;
+    border-radius: 50%;
+    z-index: 2;
+    background-color: #f1c40f;
+    background-image: radial-gradient(#f1c40f, #f39c12);
+    box-shadow: 0 0 25px #917508;
+}
+
+.sunny::after,
+.partly_cloudy__sun::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    z-index: 1;
+    background-color: #f39c12;
+    animation: fadeIn 2s linear infinite reverse,
+        scaleDown 2s linear infinite reverse;
+}
+
+/* Base style for Cloudy */
+.cloudy {
+    position: relative;
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto;
+}
+
+.cloudy::before,
+.partly_cloudy__cloud::before,
+.rainy__cloud::before,
+.thundery__cloud::before {
+    content: "";
+    position: absolute;
+    height: 40%;
+    width: 40%;
+    top: 30%;
+    right: 0%;
+    border-radius: 50%;
+    border-bottom-left-radius: 0;
+    z-index: 2;
+    background-color: #ecf0f1;
+    background-image: radial-gradient(#ecf0f1, #bdc3c7);
+    box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+}
+
+.cloudy::after,
+.partly_cloudy__cloud::after,
+.rainy__cloud::after,
+.thundery__cloud::after {
+    content: "";
+    position: absolute;
+    height: 60%;
+    width: 70%;
+    top: 10%;
+    right: 30%;
+    border-radius: 50%;
+    border-bottom-right-radius: 0;
+    z-index: 1;
+    background-color: #ecf0f1;
+    background-image: radial-gradient(#ecf0f1, #bdc3c7);
+    box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+}
+
+/* Partly Cloudy specific elements */
+.partly_cloudy {
+    position: relative;
+    width: 5rem;
+    height: 5rem;
+}
+
+.partly_cloudy__sun {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.partly_cloudy__cloud {
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    top: 40%;
+    z-index: 2;
+    animation: translateUp 2s linear infinite alternate;
+}
+
+/* Rainy/Thundery base elements */
+.rainy,
+.thundery {
+    position: relative;
+    width: 5rem;
+    height: 5rem;
+}
+
+.rainy__cloud,
+.thundery__cloud {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+}
+
+.rainy__cloud::before,
+.rainy__cloud::after {
+    background-color: #95a5a6;
+    background-image: radial-gradient(#95a5a6, #7f8c8d);
+}
+
+.thundery__cloud::before,
+.thundery__cloud::after {
+    background-color: #4d5656;
+    background-image: radial-gradient(#4d5656, #393c3c);
+    animation: thunder 4s linear alternate;
+}
+
+/* Rain elements */
+.rainy__rain,
+.thundery__rain {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.rainy__rain::before,
+.thundery__rain::before {
+    content: "";
+    position: absolute;
+    height: 80%;
+    width: 20%;
+    top: 20%;
+    right: 50%;
+    z-index: 1;
+    background-image: linear-gradient(transparent, #94cdd1);
+    animation: fadeIn 1s ease-out infinite reverse,
+        scaleUp 1s ease-out infinite;
+}
+
+.rainy__rain::after,
+.thundery__rain::after {
+    content: "";
+    position: absolute;
+    height: 60%;
+    width: 20%;
+    top: 40%;
+    right: 20%;
+    z-index: 1;
+    opacity: 0;
+    background-image: linear-gradient(transparent, #94cdd1);
+    animation: fadeIn 2s ease-out .4s infinite reverse,
+        scaleUp 2s ease-out .4s infinite;
+}
+
+/* Thundery rain adjustments */
+.thundery__rain::before {
+    animation: fadeIn .5s ease-out infinite reverse,
+        scaleUp .5s ease-out infinite;
+}
+
+.thundery__rain::after {
+    animation: fadeIn .75s ease-out .2s infinite reverse,
+        scaleUp .75s ease-out .2s infinite;
+}
+
+/* =================================================================== */
+/* 3. KEYFRAME ANIMATIONS (Your Provided Code Continues Here) */
+/* =================================================================== */
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleDown {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(.8);
+    }
+}
+
+@keyframes translateUp {
+    0% {
+        transform: translatey(15%);
+    }
+
+    100% {
+        transform: translatey(0);
+    }
+}
+
+@keyframes scaleUp {
+    0% {
+        transform: scaley(0);
+    }
+
+    100% {
+        transform: scaley(1);
+    }
+}
+
+@keyframes thunder {
+    0% {
+        box-shadow: 0 0 25px #fff;
+    }
+
+    2% {
+        box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+    }
+
+    49% {
+        box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px #fff;
+    }
+
+    52% {
+        box-shadow: 0 0 25px #f7db6e;
+    }
+
+    53% {
+        box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+    }
+
+    69% {
+        box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+    }
+
+    70% {
+        box-shadow: 0 0 25px #fff;
+    }
+
+    71% {
+        box-shadow: 0 0 25px #a8d3f0;
+    }
+
+    78% {
+        box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+    }
+
+    100% {
+        box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+    }
+}

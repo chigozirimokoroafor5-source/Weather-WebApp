@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo-Weather API</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Weather Finder 🌍</h1>
+
+        <% if (error) { %>
+            <div class="error-message">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <form action="/forecast" method="GET">
+                    <input type="text" name="location" placeholder="Enter city name (e.g., London, Owerri)" required>
+                    <button type="submit">Get Weather</button>
+                </form>
+
+                <p class="initial-message">Enter a location above to see the current conditions and 7-day forecast.</p>
+    </div>
+</body>
+
+</html>
